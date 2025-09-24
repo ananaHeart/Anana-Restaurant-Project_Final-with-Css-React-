@@ -1,0 +1,41 @@
+@model Anana_Restaurant.ViewModels.ReservationListViewModel
+
+@{
+    ViewData["Title"] = "Reservations";
+}
+
+<div class="header-with-button">
+    <h1>Current Reservations</h1>
+</div>
+
+
+@if (Model.Reservations.Any())
+{
+    <div class="reservation-grid">
+        @foreach (var item in Model.Reservations) 
+        {
+            <div class="reservation-card">
+                <div class="card-header">
+                    <h2>@item.CustomerName</h2>
+                    <p class="restaurant-name">for @item.RestaurantName</p>
+                </div>
+                <div class="card-body">
+                    <!-- THIS IS THE NEW LINE -->
+                    <p><span class="label">Contact:</span> @item.MobileNumber</p>
+                    <p><span class="label">Occasion:</span> @item.Occasion</p>
+                    <p><span class="label">Party Size:</span> @item.NumberOfPeople people</p>
+                    <p><span class="label">Date:</span> @item.date.ToString("MMMM dd, yyyy")</p>
+                    <p><span class="label">Time:</span> @item.date.ToString("h:mm tt")</p>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-info">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>There are no active reservations.</p>
+}

@@ -1,0 +1,39 @@
+@model Anana_Restaurant.ViewModels.RestaurantListViewModel
+
+@{
+    ViewData["Title"] = "Restaurant List";
+}
+
+<div class="header-with-button">
+    <h1>Restaurants</h1>
+    <a asp-action="Add" class="btn btn-primary">Add New Restaurant</a>
+</div>
+
+@if (Model.Restaurants.Any())
+{
+    <div class="restaurant-grid">
+        @foreach (var item in Model.Restaurants) 
+        {
+            <div class="restaurant-card">
+                <div class="card-header">
+                    <h2>@item.name</h2>
+                    <p class="owner">by @item.OwnerName</p>
+                </div>
+                <div class="card-body">
+                    <p><span class="label">Contact:</span> @item.MobileNumber</p>
+                    <p><span class="label">Cuisine:</span> @item.cuisine</p>
+                    <p><span class="label">Location:</span> @item.Location</p>
+                </div>
+                <div class="card-footer">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-info">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                    <a asp-action="Add" asp-controller="Reservation" asp-route-restaurantId="@item.Id" class="btn btn-sm btn-success">Reserve</a>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <p>No restaurants found. Add one to get started!</p>
+}

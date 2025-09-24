@@ -1,0 +1,493 @@
+/* =================================================================
+   Ai Hoshino / B-Komachi Idol Theme
+   ================================================================= */
+:root {
+    /* Color Palette */
+    --primary-color: #f72585;     /* Vibrant Pink (Her Hair & Dress) */
+    --secondary-color: #7209b7;    /* Deep Purple (Her Dress) */
+    --text-color: #3a0ca3;         /* Dark Indigo (Shadows & Text) */
+    --accent-color: #fcec52;      /* Star Yellow (Her Eyes & Accessories) */
+    --background-color: #fde2f3;  /* Pale Pink/Lavender (Background) */
+    --surface-color: #ffffff;     /* White (For Cards & Tables) */
+    --danger-color: #f72585;      /* Use her Pink for Danger buttons */
+
+    /* Typography */
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Lato', sans-serif;
+}
+
+/* =================================================================
+   General Body & Typography
+   ================================================================= */
+ body {
+        font-family: var(--font-body);
+        background-color: var(--background-color);
+        color: var(--text-color);
+
+        /* ADD THESE THREE LINES FOR THE STICKY FOOTER */
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+    }
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--secondary-color); /* Deep Purple for headings */
+}
+
+/* =================================================================
+   Navigation Bar
+   ================================================================= */
+.navbar {
+    background-color: rgba(255, 255, 255, 0.8); /* Slightly transparent */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+}
+
+/* This is the container inside the navbar */
+.navbar .container-fluid {
+    justify-content: center; /* This centers the brand and the links as a group */
+}
+
+/* This is the brand name "Anana_Restaurant" */
+.navbar-brand {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--primary-color) !important; /* Pink brand name */
+    margin-right: 2rem; /* Adds space between the brand and the links */
+}
+
+/* This is for the links like "Restaurants" */
+.nav-link:hover {
+    color: var(--primary-color) !important;
+}
+
+/* =================================================================
+   Center the Navbar Brand
+   ================================================================= */
+
+/* 1. Establish the navbar as the positioning container */
+.navbar {
+    position: relative;
+}
+
+/* 2. Position the brand in the absolute center */
+.navbar-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+/* =================================================================
+   Buttons
+   ================================================================= */
+.btn {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    border-radius: 50px; /* Rounded "pill" buttons */
+    border: none;
+    padding: 10px 22px;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(247, 37, 133, 0.4);
+}
+
+/* Make Edit buttons the accent yellow */
+.btn-info {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+}
+.btn-info:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(252, 236, 82, 0.5);
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+}
+
+/* Add hover animations for Danger and Success buttons */
+
+.btn-danger:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(247, 37, 133, 0.4); /* Shadow color based on the pink */
+}
+
+.btn-success:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(42, 157, 143, 0.4); /* Shadow color based on the green */
+}
+
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+}
+.form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(247, 37, 133, 0.25);
+}
+
+/* =================================================================
+   Main Layout Container (Card Style)
+   ================================================================= */
+.main-content-card {
+    background-color: var(--surface-color);
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+}
+
+/* =================================================================
+   Footer Styles
+   ================================================================= */
+.footer {
+    text-align: center; /* THIS IS THE FIX: Centers the text */
+    padding: 20px 0; /* Adds some nice vertical spacing */
+    background-color: var(--background-color); /* Ensures it matches the theme background */
+    border-top: 1px solid rgba(0, 0, 0, 0.05); /* A softer top border than the default */
+}
+
+/* Optional: Style the "Privacy" link to match the theme */
+.footer a {
+    color: var(--secondary-color); /* Uses the Deep Purple color */
+    font-weight: 600;
+}
+
+
+/* =================================================================
+   Restaurant Card Grid Styles
+   ================================================================= */
+
+/* Lays out the H1 and the "Add" button side-by-side */
+.header-with-button {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+.header-with-button h1 {
+    border-bottom: none; /* Remove the underline from the h1 on this page */
+}
+
+/* The main grid container */
+.restaurant-grid {
+    display: grid;
+    /* This creates a responsive grid that makes as many columns as it can fit */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem; /* The space between the cards */
+}
+
+/* The individual card styling */
+.restaurant-card {
+    background-color: var(--surface-color);
+    border-radius: 16px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column; /* Stack header, body, and footer vertically */
+    transition: all 0.3s ease;
+    border-left: 5px solid var(--primary-color); /* Adds a pink accent border */
+}
+
+.restaurant-card:hover {
+    transform: translateY(-5px); /* Lift the card on hover */
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+
+/* Styling the sections inside the card */
+.restaurant-card .card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+.restaurant-card .card-header h2 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--secondary-color);
+}
+.restaurant-card .card-header .owner {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    margin: 0;
+    opacity: 0.8;
+}
+
+.restaurant-card .card-body {
+    padding: 1.5rem;
+    flex-grow: 1; /* This makes the body take up the extra space */
+}
+.restaurant-card .card-body p {
+    margin-bottom: 0.5rem;
+}
+.restaurant-card .card-body .label {
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.restaurant-card .card-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #eee;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    display: flex;
+    justify-content: flex-end; /* Pushes buttons to the right */
+    gap: 0.5rem; /* Space between the buttons */
+}
+
+/* =================================================================
+   Perfect Form Alignment
+   ================================================================= */
+
+/* This targets the individual form groups (label + input) */
+.form-group {
+    display: grid; /* 1. Turn the form group into a grid */
+    grid-template-columns: 150px 1fr; /* 2. Create two columns: a fixed one for the label and a flexible one for the input */
+    align-items: center; /* 3. Vertically align the label text with the center of the input box */
+    gap: 1rem; /* 4. Add some space between the label and the input */
+}
+
+/* We need to remove the default bottom margin now that we're using gap */
+.form-group {
+    margin-bottom: 1rem; /* Adjust spacing between rows */
+}
+
+/* This targets the validation message (e.g., "This field is required") */
+.form-group .text-danger {
+    grid-column: 2; /* Make the error message appear in the second column, below the input */
+}
+
+/* =================================================================
+   Reservation Card Grid Styles
+   ================================================================= */
+
+/* The main grid container for reservations */
+.reservation-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+/* The individual reservation card */
+.reservation-card {
+    background-color: var(--surface-color);
+    border-radius: 16px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    border-left: 5px solid var(--secondary-color); /* Use purple for reservation accent */
+}
+
+.reservation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+}
+
+/* Styling the sections inside the card */
+.reservation-card .card-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #eee;
+}
+.reservation-card .card-header h2 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--secondary-color);
+}
+.reservation-card .card-header .restaurant-name {
+    font-size: 0.9rem;
+    color: var(--text-color);
+    margin: 0;
+    opacity: 0.8;
+}
+
+.reservation-card .card-body {
+    padding: 1.5rem;
+    flex-grow: 1;
+}
+.reservation-card .card-body p {
+    margin-bottom: 0.5rem;
+}
+.reservation-card .card-body .label {
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.reservation-card .card-footer {
+    background-color: #f8f9fa;
+    padding: 1rem 1.5rem;
+    border-top: 1px solid #eee;
+    border-bottom-left-radius: 16px;
+    border-bottom-right-radius: 16px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+/* =================================================================
+   React Dropdown Menu Styles
+   ================================================================= */
+.dropdown-container {
+    position: relative; /* This is crucial for positioning the menu */
+}
+
+.dropdown-menu-custom {
+    position: absolute;
+    top: 120%; /* Position it just below the link */
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--surface-color);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    padding: 1rem;
+    width: 250px;
+    z-index: 1000; /* Make sure it appears on top of other content */
+    border: 1px solid #eee;
+}
+
+.dropdown-menu-custom .dropdown-header {
+    font-family: var(--font-heading);
+    color: var(--secondary-color);
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-menu-custom ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.dropdown-menu-custom li a {
+    display: block;
+    padding: 0.5rem;
+    text-decoration: none;
+    color: var(--text-color);
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-menu-custom li a:hover {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+}
+
+/* =================================================================
+   Two-Column Layout & Right Sidebar
+   ================================================================= */
+
+.container-with-sidebar {
+    display: flex;
+    flex-direction: row; /* This is the fix: ensures main content is on the left, sidebar on the right */
+    flex-grow: 1; 
+    gap: 1.5rem; 
+    padding: 1rem; 
+}
+
+/* This is your main content area on the left */
+.main-content {
+    flex-grow: 1; /* It will take up all available space */
+}
+
+/* This is the new sidebar on the right */
+.app-sidebar {
+    flex: 0 0 280px; /* It will NOT grow, and have a fixed width of 280px */
+    background-color: var(--surface-color);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.07);
+    padding: 1.5rem;
+}
+
+/* Styling for sections within the sidebar */
+.sidebar-section {
+    margin-bottom: 2rem;
+}
+.sidebar-section h3 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    opacity: 0.7;
+    margin-bottom: 1rem;
+    border-bottom: none; /* Remove the underline for sidebar headings */
+    padding-bottom: 0;
+}
+
+/* Styling for the lists of links */
+.sidebar-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sidebar-section ul li a {
+    display: block;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: var(--text-color);
+    border-radius: 8px;
+    transition: all 0.2s ease;
+    font-weight: 600;
+}
+.sidebar-section ul li a:hover {
+    background-color: var(--background-color);
+    color: var(--primary-color);
+}
+/* This styles the "active" link, like in the Google Chat example */
+.sidebar-section ul li a.active {
+    background-color: #e0d0f1; /* A light version of our purple */
+    color: var(--secondary-color);
+}
+
+/* Specific styling for the placeholder activity list */
+.activity-list li {
+    padding: 0.5rem 0;
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* =================================================================
+   Header & Sidebar Toggle Button (Corrected)
+   ================================================================= */
+
+/* This makes the brand centered */
+.navbar-brand {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* Style the menu icon button */
+#sidebar-toggle-button {
+    font-size: 1.5rem;
+    padding: 0 10px;
+    border: none;
+    background-color: transparent;
+    transition: color 0.2s ease;
+}
+#sidebar-toggle-button:hover {
+    color: var(--primary-color);
+}
+
+/* This is the animation for the sidebar */
+.app-sidebar {
+    transition: transform 0.4s ease; /* Smooth slide animation */
+}
+
+/* When the sidebar has the 'collapsed' class, it slides out of view */
+.app-sidebar.collapsed {
+    transform: translateX(110%); /* Slide it off-screen to the right */
+}

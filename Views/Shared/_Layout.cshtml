@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Anana_Restaurant</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <!-- Google Fonts - Ai Hoshino Theme -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="container-fluid">
+                <!-- This empty div helps with centering -->
+                <div style="flex: 1;"></div>
+
+                <!-- The Centered Brand Name -->
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Anana_Restaurant</a>
+
+                <!-- The Hamburger Icon on the Right -->
+                <div style="flex: 1; text-align: right;">
+                    <button class="btn" id="sidebar-toggle-button" title="Toggle Sidebar">
+                        &#9776; <!-- Hamburger Icon -->
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- New Two-Column Layout Wrapper -->
+    <div class="container-with-sidebar">
+
+        <!-- Main Content Area (Left Column) -->
+        <main role="main" class="main-content">
+            <div class="main-content-card">
+                @RenderBody()
+            </div>
+        </main>
+
+        <!-- The New Sidebar (Right Column) - CORRECTED STRUCTURE -->
+        <aside class="app-sidebar">
+    <div class="sidebar-section">
+        <h3>Shortcuts</h3>
+        
+        @{
+            // This C# code correctly highlights the active page link
+            var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        }
+
+        <ul>
+            <li><a href="/" class="@(currentController == "Home" ? "active" : "")">Home</a></li>
+            <li><a asp-controller="Restaurant" asp-action="Index" class="@(currentController == "Restaurant" ? "active" : "")">Restaurants</a></li>
+            <li><a asp-controller="Reservation" asp-action="Index" class="@(currentController == "Reservation" ? "active" : "")">Reservations</a></li>
+        </ul>
+    </div>
+    
+    <!-- THE FIX: The old static list is GONE. Only the React placeholder remains. -->
+    <div id="react-activity-feed">
+        <!-- The React component will be rendered here -->
+    </div>
+
+</aside>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            &copy; 2025 - Anana_Restaurant - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <!-- CORRECTED AND CLEANED SCRIPT SECTION -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <script src="https://unpkg.com/@@babel/standalone/babel.min.js"></script>
+    <script src="~/js/app.js" asp-append-version="true"></script>
+    <script type="text/babel" src="~/js/ActivityFeed.jsx" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

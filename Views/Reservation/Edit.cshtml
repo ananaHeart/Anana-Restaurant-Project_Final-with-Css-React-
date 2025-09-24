@@ -1,0 +1,62 @@
+@model Anana_Restaurant.ViewModels.ReservationAddViewModel
+@using Anana_Restaurant.Models
+
+@{
+    ViewData["Title"] = "Edit Reservation";
+}
+
+<h1>Edit Reservation</h1>
+<!-- CORRECTED SUBTITLE -->
+<p>Update the details for this booking for <strong>@Model.Reservation.RestaurantName</strong>.</p>
+<hr />
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            
+            <!-- Hidden fields are still needed -->
+            <input type="hidden" asp-for="Reservation.Id" />
+            <input type="hidden" asp-for="Reservation.RestaurantId" />
+            <input type="hidden" asp-for="Reservation.RestaurantName" />
+
+            <!-- All the form groups will now be correctly pre-filled with data -->
+            <div class="form-group">
+                <label asp-for="Reservation.CustomerName"></label>
+                <input asp-for="Reservation.CustomerName" class="form-control" />
+                <span asp-validation-for="Reservation.CustomerName" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Reservation.MobileNumber"></label>
+                <input asp-for="Reservation.MobileNumber" class="form-control" />
+                <span asp-validation-for="Reservation.MobileNumber" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Reservation.NumberOfPeople"></label>
+                <input asp-for="Reservation.NumberOfPeople" type="number" class="form-control" min="1" max="20" />
+                <span asp-validation-for="Reservation.NumberOfPeople" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Reservation.Occasion"></label>
+                <select asp-for="Reservation.Occasion" asp-items="Html.GetEnumSelectList<OccasionType>()" class="form-control"></select>
+                <span asp-validation-for="Reservation.Occasion" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Reservation.date"></label>
+                <input asp-for="Reservation.date" class="form-control" />
+                <span asp-validation-for="Reservation.date" class="text-danger"></span>
+            </div>
+
+            <br />
+            <div class="form-group">
+                <div></div> <!-- Empty div for grid alignment -->
+                <div>
+                    <!-- CORRECTED BUTTON TEXT -->
+                    <input type="submit" value="Update Reservation" class="btn btn-primary btn-lg" />
+                    <!-- CORRECTED CANCEL BUTTON SIZE -->
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
